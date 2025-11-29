@@ -132,8 +132,27 @@ certbot certificates
 # Force renewal
 certbot renew --force-renewal
 
-# Check deploy hook
+# Check deploy hook exists and is executable
+ls -la /etc/letsencrypt/renewal-hooks/deploy/proxmox.sh
+
+# View deploy hook contents
 cat /etc/letsencrypt/renewal-hooks/deploy/proxmox.sh
+
+# Manually run deploy hook to copy certificate
+/etc/letsencrypt/renewal-hooks/deploy/proxmox.sh
+```
+
+**Certbot timer not running:**
+
+```bash
+# Check if timer exists and is enabled
+systemctl status certbot.timer
+
+# If timer doesn't exist, enable it
+systemctl enable --now certbot.timer
+
+# Verify timer is scheduled
+systemctl list-timers | grep certbot
 ```
 
 ### Manual Certificate Installation
