@@ -69,20 +69,14 @@ Select "Let's Encrypt" from the SSL Certificate menu. The installer will use you
 **Non-interactive mode:**
 
 ```bash
-export SSL_TYPE="letsencrypt"
-export PVE_HOSTNAME="proxmox"
-export DOMAIN_SUFFIX="example.com"
-export EMAIL="admin@example.com"
-bash pve-install.sh -n
-```
-
-**Config file:**
-
-```bash
+cat > proxmox.conf << 'EOF'
 SSL_TYPE=letsencrypt
 PVE_HOSTNAME=proxmox
 DOMAIN_SUFFIX=example.com
 EMAIL=admin@example.com
+EOF
+
+bash pve-install.sh -c proxmox.conf -n
 ```
 
 ### Verifying Certificate
@@ -132,27 +126,8 @@ certbot certificates
 # Force renewal
 certbot renew --force-renewal
 
-# Check deploy hook exists and is executable
-ls -la /etc/letsencrypt/renewal-hooks/deploy/proxmox.sh
-
-# View deploy hook contents
+# Check deploy hook
 cat /etc/letsencrypt/renewal-hooks/deploy/proxmox.sh
-
-# Manually run deploy hook to copy certificate
-/etc/letsencrypt/renewal-hooks/deploy/proxmox.sh
-```
-
-**Certbot timer not running:**
-
-```bash
-# Check if timer exists and is enabled
-systemctl status certbot.timer
-
-# If timer doesn't exist, enable it
-systemctl enable --now certbot.timer
-
-# Verify timer is scheduled
-systemctl list-timers | grep certbot
 ```
 
 ### Manual Certificate Installation
